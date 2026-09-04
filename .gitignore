@@ -37,3 +37,9 @@ infra/functions/*/dist/
 infra/functions/*/shared/
 infra/functions/*/node_modules/
 infra/*.zip
+
+# brainstorming visual companion
+/.superpowers/
+
+# macOS
+.DS_Store
