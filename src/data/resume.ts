@@ -51,17 +51,45 @@ export const summary = {
 
 export const jobs: Job[] = [
   {
+    company: "Toast",
+    companyKey: "toast",
+    description: "Restaurant management and point-of-sale platform",
+    location: "Boston, MA",
+    overallDates: "Sep 2026 — Present",
+    roles: [
+      {
+        title: "Staff Software Engineer, Care Automation",
+        key: "staff",
+        dates: "Sep 2026 — Present",
+        bullets: [
+          {
+            text: "Lead technical design and cross-team delivery of customer care automation, coordinating engineers across Salesforce, billing, and API teams.",
+          },
+          {
+            text: "Led delivery of a tool that gives care agents and customers the same billing information, validating the underlying logic against historical data.",
+          },
+          {
+            text: "Designed an event-driven integration that publishes customer account changes from Salesforce to downstream systems, now live in production.",
+          },
+          {
+            text: "Built automated daily reporting that tracks and categorizes failures in an AI-powered customer support experience, helping teams prioritize fixes.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     company: "Grassroots Analytics",
     companyKey: "grassroots",
     description:
       "Data analytics platform for political campaigns and nonprofits",
     location: "Washington, DC",
-    overallDates: "Jan 2021 — Present",
+    overallDates: "Jan 2021 — Jun 2026",
     roles: [
       {
         title: "Chief Technology Officer",
         key: "cto",
-        dates: "Aug 2022 — Present",
+        dates: "Aug 2022 — Jun 2026",
         bullets: [
           {
             text: "Grew engineering team from 0 to 14 and drove company revenue from $5M to $30M+ ARR by removing the technical bottlenecks constraining sales and delivery capacity.",

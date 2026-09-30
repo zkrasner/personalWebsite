@@ -21,14 +21,14 @@ const sourceSans = Source_Sans_3({
 export const metadata: Metadata = {
   title: "Zach Krasner",
   description:
-    "Software engineer and technical leader. CTO at Grassroots Analytics. Building data platforms and backend systems.",
+    "Software engineer and technical leader. Staff Software Engineer at Toast, former CTO at Grassroots Analytics. Building data platforms and backend systems.",
   alternates: {
     canonical: "https://zkrasner.com",
   },
   openGraph: {
     title: "Zach Krasner",
     description:
-      "Software engineer and technical leader. CTO at Grassroots Analytics.",
+      "Software engineer and technical leader. Staff Software Engineer at Toast.",
     url: "https://zkrasner.com",
     siteName: "Zach Krasner",
     type: "website",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Zach Krasner",
     description:
-      "Software engineer and technical leader. CTO at Grassroots Analytics.",
+      "Software engineer and technical leader. Staff Software Engineer at Toast.",
     images: ["https://zkrasner.com/photo.jpeg"],
   },
 };
@@ -53,10 +53,10 @@ const jsonLd = {
   "@type": "Person",
   name: "Zach Krasner",
   url: "https://zkrasner.com",
-  jobTitle: "Chief Technology Officer",
+  jobTitle: "Staff Software Engineer",
   worksFor: {
     "@type": "Organization",
-    name: "Grassroots Analytics",
+    name: "Toast",
   },
   email: "zkrasner@gmail.com",
   sameAs: ["https://linkedin.com/in/zkrasner", "https://github.com/zkrasner"],

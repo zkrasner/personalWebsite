@@ -41,6 +41,8 @@ function ProductCard({ product }: { product: RoleProduct }) {
 }
 
 export default function RoleContent({ role }: { role: Role }) {
+  if (role.bullets.length === 0) return null;
+
   return (
     <ul className="list-none p-0">
       {role.bullets.map((bullet, i) => (
