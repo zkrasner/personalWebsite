@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Book } from "@/types/book";
 
 export default function BookCard({ book }: { book: Book }) {
-  const [imgFailed, setImgFailed] = useState(false);
+  const [imgFailed, setImgFailed] = useState(!book.coverUrl);
 
   return (
     <div className="card-hover">

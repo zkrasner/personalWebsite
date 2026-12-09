@@ -99,8 +99,11 @@ export default function BookshelfContent() {
         <section key={label} className="mb-12 fade-in">
           <h3 className="section-subheader">{label}</h3>
           <div className="grid grid-cols-5 gap-5 max-md:grid-cols-3 max-sm:grid-cols-2">
-            {books.map((book) => (
-              <BookCard key={book.title} book={book} />
+            {books.map((book, i) => (
+              <BookCard
+                key={`${book.title}|${book.dateRead ?? ""}|${i}`}
+                book={book}
+              />
             ))}
           </div>
         </section>
