@@ -1,6 +1,6 @@
 resource "google_cloud_scheduler_job" "sync_books" {
-  name     = "bookshelf-sync-nightly"
-  schedule = "0 3 * * *"
+  name      = "bookshelf-sync-nightly"
+  schedule  = "0 3 * * *"
   time_zone = "America/New_York"
 
   depends_on = [google_project_service.apis["cloudscheduler.googleapis.com"]]

@@ -48,3 +48,4 @@ jobs:
         run: terraform apply -auto-approve
         env:
           TF_VAR_project_id: ${{ secrets.GCP_PROJECT_ID }}
+          TF_VAR_alert_email: ${{ secrets.ALERT_EMAIL }}

@@ -10,10 +10,13 @@ resource "google_cloudfunctions2_function" "sync" {
   name     = "bookshelf-sync"
   location = var.region
 
-  depends_on = [google_project_service.apis["cloudfunctions.googleapis.com"]]
+  depends_on = [
+    google_project_service.apis["cloudfunctions.googleapis.com"],
+    google_secret_manager_secret_iam_member.sync_hardcover,
+  ]
 
   build_config {
-    runtime     = "nodejs20"
+    runtime     = "nodejs22"
     entry_point = "syncBooks"
 
     source {
@@ -34,7 +37,15 @@ resource "google_cloudfunctions2_function" "sync" {
     service_account_email = google_service_account.sync.email
 
     environment_variables = {
-      BUCKET_NAME = google_storage_bucket.books_data.name
+      BUCKET_NAME       = google_storage_bucket.books_data.name
+      HARDCOVER_USER_ID = var.hardcover_user_id
+    }
+
+    secret_environment_variables {
+      key        = "HARDCOVER_TOKEN"
+      project_id = var.project_id
+      secret     = google_secret_manager_secret.hardcover_token.secret_id
+      version    = "latest"
     }
   }
 }
@@ -54,7 +65,7 @@ resource "google_cloudfunctions2_function" "read" {
   depends_on = [google_project_service.apis["cloudfunctions.googleapis.com"]]
 
   build_config {
-    runtime     = "nodejs20"
+    runtime     = "nodejs22"
     entry_point = "readBooks"
 
     source {

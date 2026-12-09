@@ -27,6 +27,8 @@ resource "google_project_service" "apis" {
     "cloudbuild.googleapis.com",
     "run.googleapis.com",
     "artifactregistry.googleapis.com",
+    "secretmanager.googleapis.com",
+    "monitoring.googleapis.com",
   ])
 
   service            = each.value

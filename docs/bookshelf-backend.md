@@ -1,6 +1,6 @@
 # Bookshelf Backend
 
-Nightly pipeline that syncs reading data from Goodreads into a GCS bucket, served to the frontend via a Cloud Function API.
+Nightly pipeline that syncs read books from the Hardcover GraphQL API into a GCS bucket, served to the frontend via a Cloud Function API.
 
 ## Architecture
 
@@ -9,6 +9,10 @@ Cloud Scheduler (3 AM ET) → Sync Cloud Function → GCS bucket (books.json)
                                                           ↑
 Bookshelf page (client fetch) → Read Cloud Function ──────┘
 ```
+
+- Source is the Hardcover GraphQL API. Re-reads are native (one entry per finished read), so there is no overrides file.
+- Secret Manager secret `hardcover-api-token` is injected into the sync function as `HARDCOVER_TOKEN`. `HARDCOVER_USER_ID` comes from Terraform var `hardcover_user_id` (default 217667).
+- A log-based alert emails `alert_email` on "Sync failed" log entries and Cloud Scheduler errors.
 
 All infrastructure is managed via Terraform in `infra/terraform/`.
 
@@ -24,21 +28,36 @@ All infrastructure is managed via Terraform in `infra/terraform/`.
    - `GCP_PROJECT_ID` — your project ID
    - `GCP_WORKLOAD_IDENTITY_PROVIDER` — WIF provider resource name
    - `GCP_SERVICE_ACCOUNT` — service account email for CI/CD
-5. Run `make tf-init` then `make tf-apply` locally for the first deploy
+   - `ALERT_EMAIL` — address for sync failure alerts
+5. Grant the CI deploy service account `roles/secretmanager.admin` and `roles/monitoring.editor` (manually, like its existing roles)
+6. Run `make tf-init` then `make tf-apply` locally (needs `TF_VAR_project_id` and `TF_VAR_alert_email`) to create the secret
+7. Run `make hardcover-token` to create the first secret version BEFORE the function deploy (the function pins version `latest`)
 
 </details>
 
 ## Commands
 
-| Command              | Description                                                 |
-| -------------------- | ----------------------------------------------------------- |
-| `make fn-build`      | Build both Cloud Function zips                              |
-| `make fn-build-sync` | Build sync function only                                    |
-| `make fn-build-read` | Build read function only                                    |
-| `make sync-books`    | Run sync locally (needs `BUCKET_NAME` env var and GCP auth) |
-| `make tf-init`       | Initialize Terraform                                        |
-| `make tf-plan`       | Preview infrastructure changes                              |
-| `make tf-apply`      | Apply infrastructure changes                                |
+| Command                              | Description                                                                                    |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `make test`                          | Run all tests                                                                                  |
+| `make test-single FILE=... NAME=...` | Run a single test                                                                              |
+| `make fn-build`                      | Build both Cloud Function zips                                                                 |
+| `make fn-build-sync`                 | Build sync function only                                                                       |
+| `make fn-build-read`                 | Build read function only                                                                       |
+| `make hardcover-token`               | Add a new Hardcover token secret version (prompts without echo)                                |
+| `make sync-books`                    | Dry-run sync locally; `WRITE=1` writes to the prod bucket. Reads the token from Secret Manager |
+| `make tf-init`                       | Initialize Terraform                                                                           |
+| `make tf-plan`                       | Preview infrastructure changes (needs `TF_VAR_project_id`, `TF_VAR_alert_email`)               |
+| `make tf-apply`                      | Apply infrastructure changes (same env vars)                                                   |
+
+## Token Rotation
+
+1. Create a new token in Hardcover
+2. Run `make hardcover-token`
+3. The next cold start picks up `latest`
+4. Disable the old version in Secret Manager
+
+Hardcover's API is in beta and may reset tokens without notice; the alert covers that.
 
 ## Local Development
 
@@ -52,6 +71,8 @@ All infrastructure is managed via Terraform in `infra/terraform/`.
 
 - `BUCKET_NAME` — GCS bucket name (set by Terraform)
 - `ALLOWED_ORIGINS` — comma-separated CORS origins (set by Terraform)
+- `HARDCOVER_TOKEN` — from Secret Manager (sync only)
+- `HARDCOVER_USER_ID` — Hardcover user id (sync only, set by Terraform)
 
 ### Frontend
 
