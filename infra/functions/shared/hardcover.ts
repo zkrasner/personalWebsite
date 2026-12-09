@@ -6,6 +6,7 @@ const STATUS_READ = 3;
 export interface HardcoverUserBook {
   status_id: number;
   book: {
+    id: number;
     title: string;
     image: { url: string } | null;
     contributions: {
@@ -31,6 +32,7 @@ query ReadBooks($userId: Int!) {
   ) {
     status_id
     book {
+      id
       title
       image { url }
       contributions { contribution author { name } }
@@ -74,12 +76,17 @@ function authorOf(contributions: HardcoverUserBook["book"]["contributions"]) {
   return author?.author.name ?? "";
 }
 
-export function toBooks(userBooks: HardcoverUserBook[]): Book[] {
+export function toBooks(
+  userBooks: HardcoverUserBook[],
+  frozenCoverIds: ReadonlySet<number> = new Set(),
+): Book[] {
   return userBooks.flatMap((ub) => {
     const base = {
       title: ub.book.title,
       author: authorOf(ub.book.contributions),
-      coverUrl: ub.edition?.image?.url ?? ub.book.image?.url ?? "",
+      coverUrl: frozenCoverIds.has(ub.book.id)
+        ? `/covers/${ub.book.id}.jpg`
+        : (ub.edition?.image?.url ?? ub.book.image?.url ?? ""),
     };
     const finished = ub.user_book_reads.filter((r) => r.finished_at);
     if (finished.length === 0) {

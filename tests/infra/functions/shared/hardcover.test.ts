@@ -15,10 +15,12 @@ const ub = (
     contributions?: Contribution[];
     bookImage?: string | null;
     editionImage?: string | null;
+    id?: number;
   } = {},
 ): HardcoverUserBook => ({
   status_id: opts.statusId ?? 3,
   book: {
+    id: opts.id ?? 1,
     title: "T",
     image: opts.bookImage ? { url: opts.bookImage } : null,
     contributions: opts.contributions ?? [
@@ -133,6 +135,36 @@ describe("toBooks", () => {
   });
 });
 
+describe("toBooks frozen covers", () => {
+  const frozen = new Set([42]);
+  it("frozen book uses local cover", () => {
+    const [a] = toBooks([ub({ id: 42, editionImage: "e.jpg" })], frozen);
+    const [b] = toBooks([ub({ id: 7, editionImage: "e.jpg" })], frozen);
+    expect(a.coverUrl).toBe("/covers/42.jpg");
+    expect(b.coverUrl).toBe("e.jpg");
+  });
+
+  it("re-read of frozen book uses local cover on every entry", () => {
+    const books = toBooks(
+      [
+        ub({
+          id: 42,
+          editionImage: "e.jpg",
+          reads: [
+            { started_at: "2026-01-13", finished_at: "2026-01-28" },
+            { started_at: "2024-09-02", finished_at: "2024-09-08" },
+          ],
+        }),
+      ],
+      frozen,
+    );
+    expect(books.map((b) => b.coverUrl)).toEqual([
+      "/covers/42.jpg",
+      "/covers/42.jpg",
+    ]);
+  });
+});
+
 describe("fetchReadBooks", () => {
   const stub = (status: number, body: unknown) => {
     const calls: { url: string; init: RequestInit }[] = [];
@@ -154,6 +186,7 @@ describe("fetchReadBooks", () => {
     expect(headers.authorization).toBe("Bearer abc");
     const sent = JSON.parse(calls[0].init.body as string);
     expect(sent.variables.userId).toBe(217667);
+    expect(sent.query).toMatch(/book \{\s*id\b/);
     expect(sent.query).toContain("_or");
     expect(sent.query).toContain("order_by");
 

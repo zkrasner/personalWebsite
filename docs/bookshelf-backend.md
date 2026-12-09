@@ -50,6 +50,12 @@ All infrastructure is managed via Terraform in `infra/terraform/`.
 | `make tf-plan`                       | Preview infrastructure changes (needs `TF_VAR_project_id`, `TF_VAR_alert_email`)               |
 | `make tf-apply`                      | Apply infrastructure changes (same env vars)                                                   |
 
+## Covers
+
+Covers for the books read before the Hardcover migration are frozen as copies of the preferred Goodreads images in `public/covers/<id>.jpg`; `books.json` points to them as `/covers/<id>.jpg`. Books added since use the Hardcover cover.
+
+To freeze another cover, add `public/covers/<id>.jpg` and the id to `FROZEN_COVER_IDS` in `infra/functions/shared/frozen-covers.ts`. The id is the Hardcover **book** id (not the edition or user_book id). A test checks that ids and files match.
+
 ## Token Rotation
 
 1. Create a new token in Hardcover

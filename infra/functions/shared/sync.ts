@@ -1,5 +1,6 @@
 import { toBooks, type HardcoverUserBook } from "./hardcover.js";
 import { sortBooks } from "./books.js";
+import { FROZEN_COVER_IDS } from "./frozen-covers.js";
 
 export interface SyncDeps {
   fetchUserBooks: () => Promise<HardcoverUserBook[]>;
@@ -7,7 +8,9 @@ export interface SyncDeps {
 }
 
 export async function runSync(deps: SyncDeps): Promise<number> {
-  const books = sortBooks(toBooks(await deps.fetchUserBooks()));
+  const books = sortBooks(
+    toBooks(await deps.fetchUserBooks(), FROZEN_COVER_IDS),
+  );
   if (books.length === 0) {
     throw new Error("Hardcover returned no read books; refusing to overwrite");
   }

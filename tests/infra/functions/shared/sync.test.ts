@@ -5,6 +5,7 @@ import type { HardcoverUserBook } from "../../../../infra/functions/shared/hardc
 const ub = (title: string, finished: string): HardcoverUserBook => ({
   status_id: 3,
   book: {
+    id: 1,
     title,
     image: null,
     contributions: [{ contribution: "Author", author: { name: "A" } }],
