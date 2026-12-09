@@ -29,7 +29,7 @@ All infrastructure is managed via Terraform in `infra/terraform/`.
    - `GCP_WORKLOAD_IDENTITY_PROVIDER` — WIF provider resource name
    - `GCP_SERVICE_ACCOUNT` — service account email for CI/CD
    - `ALERT_EMAIL` — address for sync failure alerts
-5. Grant the CI deploy service account `roles/secretmanager.admin` and `roles/monitoring.editor` (manually, like its existing roles)
+5. Grant the CI deploy service account `roles/secretmanager.admin`, `roles/monitoring.editor`, and `roles/logging.configWriter`, manually like its existing roles (log-based alert policies need `logging.notificationRules.create`)
 6. Run `make tf-init` then `make tf-apply` locally (needs `TF_VAR_project_id` and `TF_VAR_alert_email`) to create the secret
 7. Run `make hardcover-token` to create the first secret version BEFORE the function deploy (the function pins version `latest`)
 
