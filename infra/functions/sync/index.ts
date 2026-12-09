@@ -1,67 +1,34 @@
 import { http, type HttpFunction } from "@google-cloud/functions-framework";
 import { Storage } from "@google-cloud/storage";
-import { fetchShelf, parseItems, sortBooks } from "./shared/goodreads.js";
-import type { Book } from "./shared/types.js";
+import { fetchReadBooks } from "./shared/hardcover.js";
+import { runSync } from "./shared/sync.js";
 
 const BUCKET_NAME = process.env.BUCKET_NAME!;
 const BOOKS_FILE = "books.json";
-const OVERRIDES_FILE = "overrides.json";
+const HARDCOVER_TOKEN = process.env.HARDCOVER_TOKEN;
+const HARDCOVER_USER_ID = process.env.HARDCOVER_USER_ID;
+
+if (!HARDCOVER_TOKEN || !HARDCOVER_USER_ID) {
+  throw new Error("HARDCOVER_TOKEN and HARDCOVER_USER_ID must be set");
+}
 
 const storage = new Storage();
 
-async function loadOverrides(): Promise<Book[]> {
-  try {
-    const [content] = await storage
-      .bucket(BUCKET_NAME)
-      .file(OVERRIDES_FILE)
-      .download();
-    return JSON.parse(content.toString());
-  } catch {
-    console.warn(
-      "No overrides.json found in bucket, continuing without overrides",
-    );
-    return [];
-  }
-}
-
-async function syncBooks(): Promise<Book[]> {
-  const allBooks: Book[] = [];
-  let page = 1;
-
-  while (true) {
-    console.log(`Fetching page ${page}...`);
-    const xml = await fetchShelf(page);
-    const books = parseItems(xml);
-    if (books.length === 0) break;
-    allBooks.push(...books);
-    page++;
-  }
-
-  console.log(`Found ${allBooks.length} books from Goodreads.`);
-
-  const overrides = await loadOverrides();
-  console.log(`Loaded ${overrides.length} overrides from bucket.`);
-
-  // Append overrides (additional entries, not replacements)
-  return sortBooks([...allBooks, ...overrides]);
-}
-
 const handler: HttpFunction = async (_req, res) => {
   try {
-    const books = await syncBooks();
-
-    await storage
-      .bucket(BUCKET_NAME)
-      .file(BOOKS_FILE)
-      .save(JSON.stringify(books), {
-        contentType: "application/json",
-      });
-
-    console.log(
-      `Wrote ${books.length} books to gs://${BUCKET_NAME}/${BOOKS_FILE}`,
-    );
-    res.status(200).json({ ok: true, count: books.length });
+    const count = await runSync({
+      fetchUserBooks: () =>
+        fetchReadBooks(HARDCOVER_TOKEN, Number(HARDCOVER_USER_ID)),
+      save: (json) =>
+        storage
+          .bucket(BUCKET_NAME)
+          .file(BOOKS_FILE)
+          .save(json, { contentType: "application/json" }),
+    });
+    console.log(`Wrote ${count} books to gs://${BUCKET_NAME}/${BOOKS_FILE}`);
+    res.status(200).json({ ok: true, count });
   } catch (err) {
+    // The alert in infra/terraform/monitoring.tf matches this text; keep in sync.
     console.error("Sync failed:", err);
     res.status(500).json({ ok: false, error: "Sync failed" });
   }
