@@ -9,6 +9,7 @@ const ub = (title: string, finished: string): HardcoverUserBook => ({
     title,
     image: null,
     contributions: [{ contribution: "Author", author: { name: "A" } }],
+    featured_book_series: null,
   },
   edition: null,
   user_book_reads: [{ started_at: null, finished_at: finished }],

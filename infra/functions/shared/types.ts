@@ -4,4 +4,5 @@ export interface Book {
   coverUrl: string;
   dateRead: string | null;
   dateStarted: string | null;
+  series: { name: string; position: number } | null;
 }

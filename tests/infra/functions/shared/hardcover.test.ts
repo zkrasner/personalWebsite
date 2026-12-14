@@ -16,6 +16,7 @@ const ub = (
     bookImage?: string | null;
     editionImage?: string | null;
     id?: number;
+    series?: HardcoverUserBook["book"]["featured_book_series"];
   } = {},
 ): HardcoverUserBook => ({
   status_id: opts.statusId ?? 3,
@@ -26,6 +27,7 @@ const ub = (
     contributions: opts.contributions ?? [
       { contribution: null, author: { name: "Someone" } },
     ],
+    featured_book_series: opts.series ?? null,
   },
   edition: opts.editionImage ? { image: { url: opts.editionImage } } : null,
   user_book_reads: opts.reads ?? [],
@@ -132,6 +134,23 @@ describe("toBooks", () => {
     ).toBe("e.jpg");
     expect(toBooks([ub({ bookImage: "b.jpg" })])[0].coverUrl).toBe("b.jpg");
     expect(toBooks([ub()])[0].coverUrl).toBe("");
+  });
+});
+
+describe("toBooks series", () => {
+  it("maps featured series name and position", () => {
+    const [book] = toBooks([
+      ub({ series: { position: 2, series: { name: "The Hunger Games" } } }),
+    ]);
+    expect(book.series).toEqual({ name: "The Hunger Games", position: 2 });
+  });
+
+  it("null when no featured series or no position", () => {
+    expect(toBooks([ub()])[0].series).toBeNull();
+    expect(
+      toBooks([ub({ series: { position: null, series: { name: "S" } } })])[0]
+        .series,
+    ).toBeNull();
   });
 });
 

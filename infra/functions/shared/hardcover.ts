@@ -13,6 +13,10 @@ export interface HardcoverUserBook {
       contribution: string | null;
       author: { name: string };
     }[];
+    featured_book_series: {
+      position: number | null;
+      series: { name: string };
+    } | null;
   };
   edition: { image: { url: string } | null } | null;
   user_book_reads: { started_at: string | null; finished_at: string | null }[];
@@ -36,6 +40,7 @@ query ReadBooks($userId: Int!) {
       title
       image { url }
       contributions { contribution author { name } }
+      featured_book_series { position series { name } }
     }
     edition { image { url } }
     user_book_reads(order_by: {id: asc}) { started_at finished_at }
@@ -76,6 +81,14 @@ function authorOf(contributions: HardcoverUserBook["book"]["contributions"]) {
   return author?.author.name ?? "";
 }
 
+function seriesOf(
+  fbs: HardcoverUserBook["book"]["featured_book_series"],
+): Book["series"] {
+  return fbs?.position != null
+    ? { name: fbs.series.name, position: fbs.position }
+    : null;
+}
+
 export function toBooks(
   userBooks: HardcoverUserBook[],
   frozenCoverIds: ReadonlySet<number> = new Set(),
@@ -87,6 +100,7 @@ export function toBooks(
       coverUrl: frozenCoverIds.has(ub.book.id)
         ? `/covers/${ub.book.id}.jpg`
         : (ub.edition?.image?.url ?? ub.book.image?.url ?? ""),
+      series: seriesOf(ub.book.featured_book_series),
     };
     const finished = ub.user_book_reads.filter((r) => r.finished_at);
     if (finished.length === 0) {
