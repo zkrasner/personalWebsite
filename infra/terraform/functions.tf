@@ -77,7 +77,7 @@ resource "google_cloudfunctions2_function" "read" {
   }
 
   service_config {
-    available_memory   = "128Mi"
+    available_memory   = "256Mi"
     timeout_seconds    = 10
     min_instance_count = 0
     max_instance_count = 3
