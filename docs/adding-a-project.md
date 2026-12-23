@@ -52,6 +52,7 @@ Most projects belong to exactly one of these.
 - `teamSize: 4` — including yourself
 - `company: "grassroots"` — for work projects, ties to a `companyKey` in resume.ts
 - `coverImage: "/projects/my-project.png"` — see step 5
+- `screenshots: [{ src: "/projects/my-project-mobile.png", alt: "...", caption: "..." }]` — portrait phone shots, shown at phone width in a "Screenshots" section after Approach
 - `links: [{ label: "Live site", url: "https://..." }]` — labels containing "live" auto-surface as the primary link in the card meta row
 - `problem: ["paragraph 1", "paragraph 2"]` — what was broken or needed
 - `approach: [...]` — what you built and why

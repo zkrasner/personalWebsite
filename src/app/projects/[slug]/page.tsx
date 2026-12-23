@@ -203,6 +203,27 @@ export default async function ProjectDetailPage({
           <Section heading="Approach" paragraphs={project.approach} />
         )}
 
+        {/* Screenshots */}
+        {project.screenshots && project.screenshots.length > 0 && (
+          <section className="mb-12 fade-in">
+            <SectionHeader>Screenshots</SectionHeader>
+            <div className="flex flex-wrap justify-center gap-6">
+              {project.screenshots.map((s) => (
+                <figure key={s.src} className="w-full max-w-xs">
+                  <div className="flex rounded-card overflow-hidden border border-rule">
+                    <ProjectImage src={s.src} alt={s.alt} fit="contain" />
+                  </div>
+                  {s.caption && (
+                    <figcaption className="text-sm text-muted mt-2 text-center">
+                      {s.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Tech Stack */}
         <section className="mb-12 fade-in">
           <SectionHeader>Tech Stack</SectionHeader>

@@ -11,6 +11,12 @@ export interface ProjectSection {
   body: string;
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 export type ProjectMetric =
   | { label: string; value: string }
   | { label: string; before: string; after: string };
@@ -44,6 +50,8 @@ export interface Project {
   coverImage?: string;
   // Convention: /projects/{slug}-architecture.svg — system design diagram
   systemDesign?: string;
+  // Convention: /projects/{slug}-{name}.png — portrait phone screenshots, rendered at phone width
+  screenshots?: ProjectScreenshot[];
   links?: ProjectLink[];
 
   problem?: string[];

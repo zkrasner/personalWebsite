@@ -5,6 +5,7 @@ export type {
   ProjectLink,
   ProjectSection,
   ProjectMetric,
+  ProjectScreenshot,
   ProjectTech,
 } from "./projects/types";
 
@@ -14,6 +15,7 @@ import { moosehead } from "./projects/moosehead";
 import { algo } from "./projects/algo";
 import { kalshi } from "./projects/kalshi";
 import { shoregrounds } from "./projects/shoregrounds";
+import { tinyIpswich } from "./projects/tiny-ipswich";
 
 export const projects: Project[] = [
   applesandbananai,
@@ -21,4 +23,5 @@ export const projects: Project[] = [
   algo,
   kalshi,
   shoregrounds,
+  tinyIpswich,
 ];
