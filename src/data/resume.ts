@@ -79,6 +79,31 @@ export const jobs: Job[] = [
     ],
   },
   {
+    company: "Gatehouse Racing",
+    companyKey: "gatehouse",
+    description: "Software for thoroughbred racing stables and their investors",
+    location: "Remote",
+    overallDates: "Apr 2026 — Present",
+    roles: [
+      {
+        title: "Founder & CTO",
+        key: "founder",
+        dates: "Apr 2026 — Present",
+        bullets: [
+          {
+            text: "Co-founded the company and built its product as sole engineer: a multi-tenant investor portal that gives racing syndicate owners race results, entries, financials, photos and documents for their horses.",
+          },
+          {
+            text: "Built it on React, TypeScript and Supabase on GCP Cloud Run via Terraform, with race-day email, text and push notifications, invoice reading, QuickBooks integration, an iOS app and an AI connector that lets stable admins load horses and records by conversation.",
+          },
+          {
+            text: "Took the product from a single stable's portal to software sold to other stables.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     company: "Grassroots Analytics",
     companyKey: "grassroots",
     description:
