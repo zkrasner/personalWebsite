@@ -29,6 +29,9 @@ resource "google_project_service" "apis" {
     "artifactregistry.googleapis.com",
     "secretmanager.googleapis.com",
     "monitoring.googleapis.com",
+    # read-only GA4 reporting for Claude Code (google-analytics-mcp)
+    "analyticsdata.googleapis.com",
+    "analyticsadmin.googleapis.com",
   ])
 
   service            = each.value
