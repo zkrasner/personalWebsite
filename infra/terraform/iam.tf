@@ -44,3 +44,17 @@ resource "google_cloud_run_v2_service_iam_member" "read_public" {
   role     = "roles/run.invoker"
   member   = "allUsers"
 }
+
+# Read-only GA4 reporting for Claude Code (google-analytics-mcp). No project roles: its only
+# access is Viewer on the GA4 property, granted in Analytics (Property access management).
+resource "google_service_account" "ga_reader" {
+  account_id   = "ga-reader"
+  display_name = "GA4 read-only reporting"
+}
+
+# Lets the owner sign in as it (gcloud --impersonate-service-account); no key files.
+resource "google_service_account_iam_member" "ga_reader_impersonation" {
+  service_account_id = google_service_account.ga_reader.name
+  role               = "roles/iam.serviceAccountTokenCreator"
+  member             = var.ga_reader_member
+}

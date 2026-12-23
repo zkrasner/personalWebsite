@@ -30,25 +30,25 @@ All infrastructure is managed via Terraform in `infra/terraform/`.
    - `GCP_SERVICE_ACCOUNT` — service account email for CI/CD
    - `ALERT_EMAIL` — address for sync failure alerts
 5. Grant the CI deploy service account `roles/secretmanager.admin`, `roles/monitoring.editor`, and `roles/logging.configWriter`, manually like its existing roles (log-based alert policies need `logging.notificationRules.create`)
-6. Run `make tf-init` then `make tf-apply` locally (needs `TF_VAR_project_id` and `TF_VAR_alert_email`) to create the secret
+6. Run `make tf-init` then `make tf-apply` locally (needs `TF_VAR_project_id`, `TF_VAR_alert_email` and `TF_VAR_ga_reader_member`) to create the secret
 7. Run `make hardcover-token` to create the first secret version BEFORE the function deploy (the function pins version `latest`)
 
 </details>
 
 ## Commands
 
-| Command                              | Description                                                                                    |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| `make test`                          | Run all tests                                                                                  |
-| `make test-single FILE=... NAME=...` | Run a single test                                                                              |
-| `make fn-build`                      | Build both Cloud Function zips                                                                 |
-| `make fn-build-sync`                 | Build sync function only                                                                       |
-| `make fn-build-read`                 | Build read function only                                                                       |
-| `make hardcover-token`               | Add a new Hardcover token secret version (prompts without echo)                                |
-| `make sync-books`                    | Dry-run sync locally; `WRITE=1` writes to the prod bucket. Reads the token from Secret Manager |
-| `make tf-init`                       | Initialize Terraform                                                                           |
-| `make tf-plan`                       | Preview infrastructure changes (needs `TF_VAR_project_id`, `TF_VAR_alert_email`)               |
-| `make tf-apply`                      | Apply infrastructure changes (same env vars)                                                   |
+| Command                              | Description                                                                                                 |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `make test`                          | Run all tests                                                                                               |
+| `make test-single FILE=... NAME=...` | Run a single test                                                                                           |
+| `make fn-build`                      | Build both Cloud Function zips                                                                              |
+| `make fn-build-sync`                 | Build sync function only                                                                                    |
+| `make fn-build-read`                 | Build read function only                                                                                    |
+| `make hardcover-token`               | Add a new Hardcover token secret version (prompts without echo)                                             |
+| `make sync-books`                    | Dry-run sync locally; `WRITE=1` writes to the prod bucket. Reads the token from Secret Manager              |
+| `make tf-init`                       | Initialize Terraform                                                                                        |
+| `make tf-plan`                       | Preview infrastructure changes (needs `TF_VAR_project_id`, `TF_VAR_alert_email`, `TF_VAR_ga_reader_member`) |
+| `make tf-apply`                      | Apply infrastructure changes (same env vars)                                                                |
 
 ## Covers
 

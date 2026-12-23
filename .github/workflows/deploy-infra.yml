@@ -49,3 +49,4 @@ jobs:
         env:
           TF_VAR_project_id: ${{ secrets.GCP_PROJECT_ID }}
           TF_VAR_alert_email: ${{ secrets.ALERT_EMAIL }}
+          TF_VAR_ga_reader_member: ${{ secrets.GA_READER_MEMBER }}
