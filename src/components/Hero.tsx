@@ -1,12 +1,13 @@
 import { summary } from "@/data/resume";
 import Image from "next/image";
 import AccentOutline from "@/components/AccentOutline";
+import Plover from "@/components/Plover";
 
 export default function Hero() {
   return (
     <section
       id="about"
-      className="max-w-[1100px] mx-auto px-8 pt-28 pb-16 grid grid-cols-[1fr_320px] gap-16 items-center max-md:grid-cols-1 max-md:pt-20 max-md:gap-8"
+      className="relative max-w-[1100px] mx-auto px-8 pt-28 pb-16 grid grid-cols-[1fr_320px] gap-16 items-center max-md:grid-cols-1 max-md:pt-20 max-md:gap-8"
     >
       <div className="fade-in">
         <h1 className="font-heading font-black text-4xl leading-[0.95] tracking-tight mb-1 max-md:text-3xl max-sm:text-2xl">
@@ -95,8 +96,16 @@ export default function Hero() {
               </svg>
             </a>
           </div>
-          <div className="flex items-center gap-1.5 text-base font-semibold text-ink tracking-[0.04em] uppercase">
-            {summary.location}
+          <a
+            href={summary.links.hometown}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 min-h-11 text-base font-semibold text-ink tracking-[0.04em] uppercase no-underline transition-colors duration-300 hover:text-accent focus-ring rounded-sm"
+          >
+            <span data-plover-perch>{summary.location}</span>
+            <span className="sr-only">
+              (Tiny Ipswich, a 3D model of the town, opens in a new tab)
+            </span>
             <svg
               width="16"
               height="16"
@@ -110,7 +119,7 @@ export default function Hero() {
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
-          </div>
+          </a>
         </div>
       </div>
 
@@ -130,6 +139,7 @@ export default function Hero() {
           />
         </div>
       </AccentOutline>
+      <Plover />
     </section>
   );
 }

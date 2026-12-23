@@ -40,12 +40,13 @@ export const summary = {
   name: { first: "Zach", last: "Krasner" },
   tagline: "Engineering leader. Builder of platforms. Reader of sci-fi.",
   bio: "Software engineer and technical leader with 10 years of experience architecting data platforms, backend systems, and AI-powered products. Built and scaled engineering teams, led an M&A process, and shipped products from 0 to 1 that drive measurable business outcomes. Hands-on across the stack, with recent focus on agentic systems and LLM tool use. Driven by curiosity, a deep sense of ownership, and a desire to work alongside sharp people on hard problems.",
-  location: "Boston, MA",
+  location: "Ipswich, MA",
   links: {
     linkedin: "https://linkedin.com/in/zkrasner",
     github: "https://github.com/zkrasner",
     email: "zkrasner@gmail.com",
     resume: "/Zach-Krasner-Resume.pdf",
+    hometown: "https://tinyipswich.live",
   },
 };
 
