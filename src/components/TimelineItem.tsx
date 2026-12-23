@@ -11,7 +11,9 @@ export default function TimelineItem({ job }: { job: Job }) {
   const [activeRole, setActiveRole] = useState(job.roles[0].key);
 
   return (
-    <div className="timeline-dot">
+    <div
+      className={`timeline-dot${job.overallDates.endsWith("Present") ? " is-current" : ""}`}
+    >
       {/* Desktop: two rows (name/location, desc/dates) */}
       <div className="max-md:hidden">
         <div className="flex justify-between items-baseline gap-2">

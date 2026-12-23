@@ -72,8 +72,11 @@ body {
     @apply absolute -left-10 top-2 w-5 h-5 bg-accent rounded-full border-3 border-paper z-2;
     box-shadow: 0 0 0 2px var(--color-accent);
   }
-  &:first-child::before {
+  &.is-current::before {
     animation: pulse 2s ease-in-out infinite;
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
   }
   @media (max-width: 768px) {
     &::before {
