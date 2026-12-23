@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Playfair_Display, Source_Sans_3 } from "next/font/google";
 import FadeInObserver from "@/components/FadeInObserver";
+import ClickTracker from "@/components/ClickTracker";
+import { optOutScript } from "@/lib/analytics";
 import "./globals.css";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -84,7 +86,8 @@ export default function RootLayout({
             strategy="afterInteractive"
           />
           <Script id="ga-init" strategy="afterInteractive">
-            {`window.dataLayer = window.dataLayer || [];
+            {`${optOutScript(GA_ID)}
+window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${GA_ID}');`}
@@ -104,6 +107,7 @@ gtag('config', '${GA_ID}');`}
         />
         <FadeInObserver />
         {children}
+        <ClickTracker />
       </body>
     </html>
   );

@@ -56,6 +56,7 @@ export default function Hero() {
             </a>
             <a
               href={`mailto:${summary.links.email}`}
+              data-track="email_click"
               className="text-ink transition-colors duration-300 hover:text-accent focus-ring rounded-sm"
               aria-label="Email"
             >

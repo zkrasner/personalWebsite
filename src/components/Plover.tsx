@@ -7,6 +7,7 @@ import {
   type PloverAction,
   type PloverBounds,
 } from "@/lib/plover";
+import { track } from "@/lib/analytics";
 
 // The piping plover from Tiny Ipswich (tinyipswich.live), in its own colors.
 const SIZE = 36;
@@ -102,6 +103,11 @@ export default function Plover() {
     };
 
     measure();
+    // was the bird on the label when they clicked it? (is the pecking a nudge?)
+    const link = perchEl.closest("a");
+    const onLinkClick = () =>
+      track("location_click", { plover: perched ? "perched" : "away" });
+    link?.addEventListener("click", onLinkClick);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       perched = true;
       const sit = () => {
@@ -114,7 +120,10 @@ export default function Plover() {
       el.style.opacity = "1";
       const ro = new ResizeObserver(sit);
       ro.observe(section);
-      return () => ro.disconnect();
+      return () => {
+        ro.disconnect();
+        link?.removeEventListener("click", onLinkClick);
+      };
     }
 
     x = introStart(b);
@@ -229,6 +238,7 @@ export default function Plover() {
 
     flyUp.current = () => {
       if (perched || action?.kind === "hopUp") return;
+      track("plover_click");
       intro = false;
       queue = [{ kind: "hopUp" }];
       action = null;
@@ -269,6 +279,7 @@ export default function Plover() {
       io.disconnect();
       ro.disconnect();
       document.removeEventListener("visibilitychange", run);
+      link?.removeEventListener("click", onLinkClick);
     };
   }, []);
 

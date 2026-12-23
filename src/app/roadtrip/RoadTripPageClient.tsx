@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RoadTripMap from "@/components/RoadTripMap";
@@ -12,10 +12,28 @@ import {
   nearestStopIndex,
   type StopPosition,
 } from "@/lib/roadtripGeo";
+import { newMilestones, track } from "@/lib/analytics";
 
 export default function RoadTripPageClient() {
   const [progress, setProgress] = useState(0);
   const [showFlights, setShowFlights] = useState(true);
+
+  // GA4: the first move, how far they get (25/50/75/100%), and the flights toggle
+  const scrubbed = useRef(false);
+  const milestones = useRef(new Set<number>());
+  const changeProgress = useCallback((p: number) => {
+    setProgress(p);
+    if (!scrubbed.current) {
+      scrubbed.current = true;
+      track("roadtrip_scrub");
+    }
+    for (const percent of newMilestones(p, milestones.current))
+      track("roadtrip_progress", { percent });
+  }, []);
+  const changeShowFlights = useCallback((show: boolean) => {
+    setShowFlights(show);
+    track("roadtrip_flights_toggle", { show });
+  }, []);
 
   const stopPositions = useMemo(
     () =>
@@ -95,7 +113,7 @@ export default function RoadTripPageClient() {
             progress={progress}
             currentStopIndex={currentStopIndex}
             stopPositions={stopPositions}
-            onProgressChange={setProgress}
+            onProgressChange={changeProgress}
             showFlights={showFlights}
           />
         </section>
@@ -106,9 +124,9 @@ export default function RoadTripPageClient() {
             stopPositions={stopPositions}
             progress={progress}
             currentStopIndex={currentStopIndex}
-            onProgressChange={setProgress}
+            onProgressChange={changeProgress}
             showFlights={showFlights}
-            onShowFlightsChange={setShowFlights}
+            onShowFlightsChange={changeShowFlights}
           />
         </section>
       </main>
